@@ -4,6 +4,7 @@ import DarkModeButton from "../components/atomic/dark-mode-button";
 import { useTheme } from "@/contexts/theme-context";
 import Image from "next/image";
 import { CurrentPageType } from "./layout";
+import Logo from "@/components/atomic/logo";
 
 interface HeaderProps {
 	currentPage?: CurrentPageType;
@@ -13,8 +14,9 @@ const Header = ({ currentPage = "Home" }: HeaderProps) => {
 	const { theme } = useTheme();
 
 	return (
-		<>
-			<Popover className="relative block tablet:hidden pt-4">
+		<div className="mt-6 flex justify-between items-center">
+			<Logo />
+			<Popover className="relative block tablet:hidden">
 				{({ open }) => (
 					<>
 						<div className="flex items-center justify-end gap-2 py-1">
@@ -62,11 +64,11 @@ const Header = ({ currentPage = "Home" }: HeaderProps) => {
 				)}
 			</Popover>
 
-			<header className="mt-6 hidden tablet:flex flex-row items-center justify-end gap-2 py-2">
+			<header className="hidden tablet:flex flex-row items-center justify-end gap-2 py-2">
 				<HeaderLinks currentPage={currentPage} />
 				<DarkModeButton />
 			</header>
-		</>
+		</div>
 	);
 };
 
