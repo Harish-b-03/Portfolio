@@ -6,7 +6,6 @@ import Blogs from "@/components/blogs";
 import About from "@/components/about";
 import { SEO } from "@/utils/constants";
 import Layout from "@/containers/layout";
-import KidProjectsOverlay from "@/components/overlays/kid-projects-overlay";
 
 export default function Home() {
 	return (

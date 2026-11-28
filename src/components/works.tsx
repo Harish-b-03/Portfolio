@@ -10,7 +10,8 @@ const Works = () => {
 			<HandwrittenHeading title="Work"/>
 
 			<div className="relative mt-5 grid grid-cols-1 tablet:grid-cols-2 gap-4">
-					<KidProjectsOverlay/>
+				<KidProjectsOverlay/>
+				
 				{data.projects.map((project) => (
 					<WorkCard
 						key={project.id}

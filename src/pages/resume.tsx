@@ -20,10 +20,10 @@ const Resume = () => {
 		if (!showResume) {
 			router.push("/");
 		}
-	}, [router]);
+	}, [router, showResume]);
 
 	return (
-		<Layout isBlog={true}>
+		<Layout showBlogHeader={true}>
 			<Head>
 				<title>{SEO.resume.title}</title>
 				<link rel="icon" href="/favicon.ico" sizes="any" />

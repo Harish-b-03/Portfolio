@@ -2,7 +2,7 @@
 import { useTheme } from "@/contexts/theme-context";
 import Header from "./header";
 
-const Layout = ({ children, isBlog = false }: any) => {
+const Layout = ({ children, showBlogHeader = false }: any) => {
 	const { theme } = useTheme();
 
 	return (
@@ -14,7 +14,7 @@ const Layout = ({ children, isBlog = false }: any) => {
 			} overflow-hidden scroll-smooth transition-all duration-300`}
 		>
 			<div className="px-5 laptop:px-20 w-full h-fit overflow-hidden">
-				<Header isBlog={isBlog} />
+				<Header isBlog={showBlogHeader} />
 				{children}
 			</div>
 		</main>
