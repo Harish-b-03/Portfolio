@@ -14,7 +14,7 @@ const Header = ({ currentPage = "Home" }: HeaderProps) => {
 	const { theme } = useTheme();
 
 	return (
-		<div className="mt-6 flex justify-between items-center">
+		<div className="container mx-auto mt-6 flex justify-between items-center">
 			<Logo />
 			<Popover className="relative block tablet:hidden">
 				{({ open }) => (
