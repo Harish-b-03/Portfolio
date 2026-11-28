@@ -1,10 +1,7 @@
 import Hero from "../components/hero";
 import Head from "next/head";
-import Cursor from "@/components/cursor";
 import Footer from "@/components/footer";
 import Works from "@/components/works";
-// Local Data
-import data from "../data/portfolio.json";
 import Blogs from "@/components/blogs";
 import About from "@/components/about";
 import { SEO } from "@/utils/constants";
@@ -13,7 +10,6 @@ import Layout from "@/containers/layout";
 export default function Home() {
 	return (
 		<Layout>
-			{data.showCursor && <Cursor />}
 			<Head>
 				<title>{SEO.home.title}</title>
 				<link rel="icon" href="/favicon.ico" sizes="any" />

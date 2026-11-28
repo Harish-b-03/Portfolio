@@ -1,6 +1,8 @@
-import { resume } from "@/data/portfolio.json";
+import data from "@/data/portfolio.json";
 
 const ResumeActivities = () => {
+	const { resume } = data;
+	
 	return (
 		<div className="mt-5">
 			<h1 className="text-2xl font-bold">Activites</h1>

@@ -1,25 +1,22 @@
 import { Popover } from "@headlessui/react";
 import HeaderLinks from "../components/header-links";
 import DarkModeButton from "../components/atomic/dark-mode-button";
-import Logo from "../components/atomic/logo";
 import { useTheme } from "@/contexts/theme-context";
 
-const Header = ({ isBlog }: any) => {
+const Header = ({ isBlog }: { isBlog?: boolean }) => {
 	const { theme } = useTheme();
 
 	return (
 		<>
-			<Popover className="block tablet:hidden mt-5 cursor-none">
+			<Popover className="block tablet:hidden mt-5">
 				{({ open }) => (
 					<>
-						<div className="flex items-center justify-between p-2 laptop:p-0">
-							<Logo />
-
+						<div className="flex items-center justify-end p-2 laptop:p-0">
 							<div className="flex items-center">
 								<DarkModeButton />
 
-								<Popover.Button>
-									{/* Hamburgar icon */}
+								<Popover.Button aria-label="Toggle navigation menu">
+									{/* Hamburger icon */}
 									<img
 										className="h-5"
 										src={`/images/${
@@ -31,8 +28,8 @@ const Header = ({ isBlog }: any) => {
 												? "cancel.svg"
 												: "cancel-white.svg"
 										}`}
-										alt="hamburgar"
-									></img>
+										alt="menu"
+									/>
 								</Popover.Button>
 							</div>
 						</div>
@@ -50,10 +47,7 @@ const Header = ({ isBlog }: any) => {
 					</>
 				)}
 			</Popover>
-			<div
-				className={`mt-10 hidden flex-row items-center justify-between sticky top-0 z-10 tablet:flex cursor-none hover:cursor-none`}
-			>
-				<Logo />
+			<div className="mt-10 hidden flex-row items-center justify-end sticky top-0 z-10 tablet:flex">
 				{!isBlog ? (
 					<div className="flex">
 						<HeaderLinks />

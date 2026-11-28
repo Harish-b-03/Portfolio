@@ -4,9 +4,16 @@ import WebsiteIcon from "./icons/website-icon";
 import Image from "next/image";
 
 const WorkCard = ({ img, name, description, website, code }: any) => {
+	const primaryHref = website || code || "#";
+
 	return (
-		<div className="w-full overflow-hidden rounded-lg p-2 laptop:p-4 first:ml-0 link cursor-none">
-			<a href={website} target="_blank" className="w-full">
+		<div className="w-full overflow-hidden rounded-lg p-2 laptop:p-4 first:ml-0 link">
+			<a
+				href={primaryHref}
+				target="_blank"
+				rel="noopener noreferrer"
+				className="w-full block cursor-pointer"
+			>
 				<div
 					className="w-full relative rounded-lg overflow-hidden transition-all ease-out duration-300 mob:h-auto"
 					style={{ height: "300px" }}
@@ -16,8 +23,8 @@ const WorkCard = ({ img, name, description, website, code }: any) => {
 							src={img}
 							alt={name}
 							fill
-							sizes=""
-							className="object-cover hover:scale-110 transition-all ease-out duration-300 cursor-none"
+							sizes="(max-width: 768px) 100vw, 50vw"
+							className="object-cover hover:scale-110 transition-all ease-out duration-300"
 						/>
 					</div>
 				</div>
@@ -31,16 +38,28 @@ const WorkCard = ({ img, name, description, website, code }: any) => {
 						{description ? description : "Description"}
 					</h2>
 				</div>
-				<div className="w-1/4 tablet:w-1/6 flex justify-between items-center">
-					{code !== undefined && (
-						<a href={code} className="link cursor-none">
+				<div className="w-1/4 tablet:w-1/6 flex justify-end items-center gap-1">
+					{code && (
+						<a
+							href={code}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="link"
+							aria-label={`${name} source code`}
+						>
 							<Button>
 								<GithubIcon />
 							</Button>
 						</a>
 					)}
-					{website !== undefined && (
-						<a href={website} className="link cursor-none">
+					{website && (
+						<a
+							href={website}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="link"
+							aria-label={`${name} live website`}
+						>
 							<Button>
 								<WebsiteIcon />
 							</Button>

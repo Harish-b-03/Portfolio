@@ -1,7 +1,9 @@
 import React from "react";
-import { resume } from "@/data/portfolio.json";
+import data from "@/data/portfolio.json";
 
 const ResumeEducation = () => {
+	const { resume } = data;
+
 	return (
 		<div className="mt-5">
 			<h1 className="text-2xl font-bold">Education</h1>

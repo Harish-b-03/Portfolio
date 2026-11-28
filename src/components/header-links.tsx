@@ -8,7 +8,7 @@ const HeaderLinks = ({ isMobile = false, isHome = true }) => {
 	const { showBlog, showResume } = data;
 
 	return (
-		<div className={`${isMobile? "grid grid-cols-1" : "flex"} cursor-none`}>
+		<div className={`${isMobile ? "grid grid-cols-1" : "flex"}`}>
 			{!isHome && (
 				<Link href={"/"} passHref>
 					<Button classes="first:ml-1">Home</Button>
@@ -20,15 +20,15 @@ const HeaderLinks = ({ isMobile = false, isHome = true }) => {
 				</ScrollLink>
 			)}
 			{showBlog && (
-                <ScrollLink href={blogURL} passHref>
+				<ScrollLink href={blogURL} passHref>
 					<Button>Blog</Button>
 				</ScrollLink>
 			)}
-            {isHome && (
-                <ScrollLink href={aboutURL} passHref>
-                    <Button>About</Button>
-                </ScrollLink>
-            )}
+			{isHome && (
+				<ScrollLink href={aboutURL} passHref>
+					<Button>About</Button>
+				</ScrollLink>
+			)}
 			{showResume && (
 				<Link href={resumeURL} passHref>
 					<Button>Resume</Button>

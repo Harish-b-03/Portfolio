@@ -5,8 +5,11 @@ import Image from "next/image";
 import Button from "./button";
 import { contact, resumeURL } from "@/utils/constants";
 import Link from "next/link";
+import { useTheme } from "@/contexts/theme-context";
 
 const Hero = () => {
+	const { theme } = useTheme();
+
 	return (
 		<div className="py-20 tablet:py-0 w-full tablet:h-screen tablet:max-h-[600px] flex justify-center items-center">
 			<div className="w-full tablet:w-1/2 h-[250px] mob:h-[350px] tablet:h-fit">
@@ -44,8 +47,20 @@ const Hero = () => {
 					</div>
 					<div className="ml-0 mt-5 tablet:ml-12 tablet:mt-0">
 						<Link href={resumeURL} passHref>
-							<Button classes="border border-gray-400 rounded-lg hover:bg-gray-200">
-								<span className="px-5 py-1 text-gray-800 hover:text-black">
+							<Button
+								classes={`group border rounded-lg ${
+									theme === "dark"
+										? "border-gray-600 hover:bg-slate-800"
+										: "border-gray-400 hover:bg-gray-200"
+								}`}
+							>
+								<span
+									className={`px-5 py-1 ${
+										theme === "dark"
+											? "text-gray-200 group-hover:text-white"
+											: "text-gray-800 group-hover:text-black"
+									}`}
+								>
 									View Resume
 								</span>
 							</Button>

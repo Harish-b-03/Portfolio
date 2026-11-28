@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useRouter } from "next/router";
-// Data
-import { showResume, resume } from "@/data/portfolio.json";
-import data from "../data/portfolio.json";
-import Cursor from "@/components/cursor";
+import data from "@/data/portfolio.json";
 import Socials from "@/components/socials";
 import Head from "next/head";
 import ResumeSkills from "@/components/resume/resume-skills";
@@ -17,12 +14,13 @@ import Layout from "@/containers/layout";
 const Resume = () => {
 	const router = useRouter();
 	const { theme } = useTheme();
+	const { showResume, resume } = data;
 
 	useEffect(() => {
 		if (!showResume) {
 			router.push("/");
 		}
-	}, []);
+	}, [router]);
 
 	return (
 		<Layout isBlog={true}>
@@ -56,12 +54,7 @@ const Resume = () => {
 					content={SEO.resume.openGraph.image}
 				/>
 			</Head>
-			{data.showCursor && <Cursor />}
-			<div
-				className={`container mx-auto mb-10 ${
-					data.showCursor && "cursor-none"
-				}`}
-			>
+			<div className="container mx-auto mb-10">
 				<div className="mt-10 w-full flex flex-col items-center">
 					<div className="mb-5 text-4xl font-serif font-semibold">
 						Resume
