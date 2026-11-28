@@ -8,36 +8,56 @@ const HeaderLinks = ({ isMobile = false, isHome = true }) => {
 	const { showBlog, showResume } = data;
 
 	return (
-		<div className={`${isMobile ? "grid grid-cols-1" : "flex"}`}>
+		<nav
+			aria-label="Primary navigation"
+			className={
+				isMobile
+					? "flex flex-col items-stretch gap-1"
+					: "flex flex-row items-center gap-1 laptop:gap-2"
+			}
+		>
 			{!isHome && (
-				<Link href={"/"} passHref>
-					<Button classes="first:ml-1">Home</Button>
+				<Link href="/" passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
+					<Button classes={isMobile ? "w-full justify-start" : ""}>
+						Home
+					</Button>
 				</Link>
 			)}
 			{isHome && (
-				<ScrollLink href={workURL} passHref>
-					<Button>Work</Button>
+				<ScrollLink href={workURL} passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
+					<Button classes={isMobile ? "w-full justify-start" : ""}>
+						Work
+					</Button>
 				</ScrollLink>
 			)}
 			{showBlog && (
-				<ScrollLink href={blogURL} passHref>
-					<Button>Blog</Button>
+				<ScrollLink href={blogURL} passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
+					<Button classes={isMobile ? "w-full justify-start" : ""}>
+						Blog
+					</Button>
 				</ScrollLink>
 			)}
 			{isHome && (
-				<ScrollLink href={aboutURL} passHref>
-					<Button>About</Button>
+				<ScrollLink href={aboutURL} passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
+					<Button classes={isMobile ? "w-full justify-start" : ""}>
+						About
+					</Button>
 				</ScrollLink>
 			)}
 			{showResume && (
-				<Link href={resumeURL} passHref>
-					<Button>Resume</Button>
+				<Link href={resumeURL} passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
+					<Button classes={isMobile ? "w-full justify-start" : ""}>
+						Resume
+					</Button>
 				</Link>
 			)}
-			<Button onClick={() => window.open(`mailto:${data.email}`)}>
+			<Button
+				onClick={() => window.open(`mailto:${data.email}`)}
+				classes={isMobile ? "w-full justify-start" : ""}
+			>
 				Contact
 			</Button>
-		</div>
+		</nav>
 	);
 };
 

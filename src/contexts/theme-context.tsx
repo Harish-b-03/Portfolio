@@ -1,13 +1,27 @@
-import { createContext, useState, useContext } from "react";
+import { createContext, useState, useContext, useEffect } from "react";
 import { defaultTheme } from "@/utils/constants";
 
-const ThemeContext = createContext<{ theme: string; changeTheme: any }>({
+const ThemeContext = createContext<{
+	theme: string;
+	changeTheme: (s: string) => void;
+}>({
 	theme: defaultTheme,
 	changeTheme: () => {},
 });
 
+const getSystemTheme = (): string => {
+	if (typeof window === "undefined") return defaultTheme;
+	return window.matchMedia("(prefers-color-scheme: dark)").matches
+		? "dark"
+		: "light";
+};
+
 export const ThemeProvider = ({ children }: any) => {
-	const [theme, setTheme] = useState(defaultTheme);
+	const [theme, setTheme] = useState<string>(defaultTheme);
+
+	useEffect(() => {
+		setTheme(getSystemTheme());
+	}, []);
 
 	const changeTheme = (s: string) => {
 		switch (s.toLowerCase()) {
@@ -18,7 +32,8 @@ export const ThemeProvider = ({ children }: any) => {
 				setTheme("dark");
 				break;
 			default:
-				setTheme("light");
+				setTheme(getSystemTheme());
+				break;
 		}
 	};
 

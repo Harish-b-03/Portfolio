@@ -1,24 +1,27 @@
 import Button from "../button";
-import data from "@/data/portfolio.json";
 import { useTheme } from "@/contexts/theme-context";
 import Image from "next/image";
 
 const DarkModeButton = () => {
 	const { theme, changeTheme } = useTheme();
+	const isDark = theme === "dark";
 
-	return data.darkMode ? (
-		<Button
-			onClick={() => changeTheme(theme === "dark" ? "light" : "dark")}
-		>
-			<Image
-				src={`/images/${theme === "dark" ? "moon.svg" : "sun.svg"}`}
-				alt="sun"
-                width={24}
-                height={24}
-			/>
+	return (
+		<Button onClick={() => changeTheme(isDark ? "light" : "dark")}>
+			<span className="relative flex h-7 w-7 items-center justify-center">
+				<Image
+					src={`/images/${isDark ? "sun.svg" : "moon.svg"}`}
+					alt={isDark ? "Switch to light mode" : "Switch to dark mode"}
+					width={isDark ? 20 : 24}
+					height={isDark ? 20 : 24}
+					className={`transition-all duration-200 ${
+						isDark
+							? "h-5 w-5 invert brightness-200 text-amber-300"
+							: "h-7 w-7 scale-125 text-gray-800"
+					}`}
+				/>
+			</span>
 		</Button>
-	) : (
-		<></>
 	);
 };
 

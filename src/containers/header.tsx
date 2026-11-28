@@ -2,64 +2,62 @@ import { Popover } from "@headlessui/react";
 import HeaderLinks from "../components/header-links";
 import DarkModeButton from "../components/atomic/dark-mode-button";
 import { useTheme } from "@/contexts/theme-context";
+import Image from "next/image";
 
 const Header = ({ isBlog }: { isBlog?: boolean }) => {
 	const { theme } = useTheme();
 
 	return (
 		<>
-			<Popover className="block tablet:hidden mt-5">
+			<Popover className="relative block tablet:hidden pt-4">
 				{({ open }) => (
 					<>
-						<div className="flex items-center justify-end p-2 laptop:p-0">
-							<div className="flex items-center">
-								<DarkModeButton />
+						<div className="flex items-center justify-end gap-2 py-1">
+							<DarkModeButton />
 
-								<Popover.Button aria-label="Toggle navigation menu">
-									{/* Hamburger icon */}
-									<img
-										className="h-5"
-										src={`/images/${
-											!open
-												? theme === "dark"
-													? "menu-white.svg"
-													: "menu.svg"
-												: theme === "light"
-												? "cancel.svg"
-												: "cancel-white.svg"
-										}`}
-										alt="menu"
-									/>
-								</Popover.Button>
-							</div>
+							<Popover.Button
+								aria-label="Toggle navigation menu"
+								className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+									theme === "dark"
+										? "hover:bg-slate-700"
+										: "hover:bg-slate-100"
+								}`}
+							>
+								<Image
+									className="h-5 w-5 object-contain"
+									width={20}
+									height={20}
+									src={`/images/${
+										!open
+											? theme === "dark"
+												? "menu-white.svg"
+												: "menu.svg"
+											: theme === "light"
+											? "cancel.svg"
+											: "cancel-white.svg"
+									}`}
+									alt="menu"
+								/>
+							</Popover.Button>
 						</div>
+
 						<Popover.Panel
-							className={`absolute right-0 z-10 w-11/12 p-4 ${
-								theme === "dark" ? "bg-slate-800" : "bg-white"
-							} shadow-md rounded-md`}
+							className={`absolute right-0 mt-2 z-20 w-64 p-2 ${
+								theme === "dark"
+									? "bg-slate-800 text-white border border-slate-700"
+									: "bg-white text-gray-900 border border-slate-200"
+							} shadow-lg rounded-xl`}
 						>
-							{!isBlog ? (
-								<HeaderLinks isMobile={true} />
-							) : (
-								<HeaderLinks isMobile={true} isHome={false} />
-							)}
+							<HeaderLinks isMobile={true} isHome={!isBlog} />
 						</Popover.Panel>
 					</>
 				)}
 			</Popover>
-			<div className="mt-10 hidden flex-row items-center justify-end sticky top-0 z-10 tablet:flex">
-				{!isBlog ? (
-					<div className="flex">
-						<HeaderLinks />
-						<DarkModeButton />
-					</div>
-				) : (
-					<div className="flex">
-						<HeaderLinks isHome={false} />
-						<DarkModeButton />
-					</div>
-				)}
-			</div>
+
+			<header className="mt-6 hidden tablet:flex flex-row items-center justify-end gap-2 py-2">
+				<HeaderLinks isHome={!isBlog} />
+				<DarkModeButton />
+			</header>
 		</>
 	);
 };

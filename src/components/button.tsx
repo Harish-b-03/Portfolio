@@ -1,6 +1,6 @@
 import { useTheme } from "@/contexts/theme-context";
 
-const Button = ({ children, type, onClick = () => {}, classes }: any) => {
+const Button = ({ children, type, onClick = () => {}, classes = "" }: any) => {
 	const { theme } = useTheme();
 
 	if (type === "primary") {
@@ -8,26 +8,26 @@ const Button = ({ children, type, onClick = () => {}, classes }: any) => {
 			<button
 				onClick={onClick}
 				type="button"
-				className={`text-sm tablet:text-base p-1 laptop:p-2 m-1 laptop:m-2 rounded-lg ${
+				className={`inline-flex items-center justify-center shrink-0 whitespace-nowrap text-sm tablet:text-base px-4 py-2 rounded-lg ${
 					theme === "dark"
 						? "bg-white text-black"
 						: "bg-black text-white"
-				} transition-all duration-300 ease-out first:ml-0 hover:scale-105 active:scale-100 cursor-pointer link ${classes}`}
+				} transition-all duration-300 ease-out hover:scale-105 active:scale-100 cursor-pointer link ${classes}`}
 			>
 				{children}
 			</button>
 		);
 	}
-	
+
 	return (
 		<button
 			onClick={onClick}
 			type="button"
-			className={`text-sm tablet:text-base p-1 laptop:p-2 m-1 laptop:m-2 rounded-lg flex items-center transition-all ease-out duration-300 ${
+			className={`inline-flex items-center justify-center shrink-0 whitespace-nowrap text-sm tablet:text-base px-3 py-1.5 rounded-lg transition-all ease-out duration-300 ${
 				theme === "dark"
 					? "hover:bg-slate-600 text-white"
 					: "hover:bg-slate-100"
-			} hover:scale-105 active:scale-100 tablet:first:ml-0 cursor-pointer ${classes} link`}
+			} hover:scale-105 active:scale-100 cursor-pointer link ${classes}`}
 		>
 			{children}
 		</button>
