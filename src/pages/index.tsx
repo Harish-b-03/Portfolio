@@ -6,6 +6,7 @@ import Blogs from "@/components/blogs";
 import About from "@/components/about";
 import { SEO } from "@/utils/constants";
 import Layout from "@/containers/layout";
+import KidProjectsOverlay from "@/components/overlays/kid-projects-overlay";
 
 export default function Home() {
 	return (
@@ -43,9 +44,9 @@ export default function Home() {
 
 			<div className="container mx-auto mb-10">
 				<Hero />
-				<Works />
-				<Blogs />
 				<About />
+				<Blogs />
+				<Works />
 				<Footer />
 			</div>
 		</Layout>
