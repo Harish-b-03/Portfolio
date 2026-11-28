@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-import { useRouter } from "next/router";
+import React from "react";
 import data from "@/data/portfolio.json";
 import Socials from "@/components/socials";
 import Head from "next/head";
@@ -12,18 +11,11 @@ import { useTheme } from "@/contexts/theme-context";
 import Layout from "@/containers/layout";
 
 const Resume = () => {
-	const router = useRouter();
 	const { theme } = useTheme();
-	const { showResume, resume } = data;
-
-	useEffect(() => {
-		if (!showResume) {
-			router.push("/");
-		}
-	}, [router, showResume]);
+	const { resume } = data;
 
 	return (
-		<Layout showBlogHeader={true}>
+		<Layout currentPage={"Resume"}>
 			<Head>
 				<title>{SEO.resume.title}</title>
 				<link rel="icon" href="/favicon.ico" sizes="any" />

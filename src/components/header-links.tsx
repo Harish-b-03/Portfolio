@@ -3,9 +3,15 @@ import Link from "next/link";
 import Button from "./button";
 import data from "@/data/portfolio.json";
 import ScrollLink from "./atomic/scroll-link";
+import { CurrentPageType } from "@/containers/layout";
 
-const HeaderLinks = ({ isMobile = false, isHome = true }) => {
-	const { showBlog, showResume } = data;
+interface HeaderLinksProps {
+	isMobile?: boolean;
+	currentPage?: CurrentPageType;
+}
+
+const HeaderLinks = ({ isMobile = false, currentPage } : HeaderLinksProps) => {
+	const isHome = currentPage == "Home";
 
 	return (
 		<nav
@@ -30,7 +36,7 @@ const HeaderLinks = ({ isMobile = false, isHome = true }) => {
 					</Button>
 				</ScrollLink>
 			)}
-			{showBlog && (
+			{isHome && (
 				<ScrollLink href={blogURL} passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
 					<Button classes={isMobile ? "w-full justify-start" : ""}>
 						Blog
@@ -44,7 +50,7 @@ const HeaderLinks = ({ isMobile = false, isHome = true }) => {
 					</Button>
 				</ScrollLink>
 			)}
-			{showResume && (
+			{currentPage != "Resume" && (
 				<Link href={resumeURL} passHref className={isMobile ? "w-full" : "inline-flex items-center"}>
 					<Button classes={isMobile ? "w-full justify-start" : ""}>
 						Resume

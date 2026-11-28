@@ -3,8 +3,13 @@ import HeaderLinks from "../components/header-links";
 import DarkModeButton from "../components/atomic/dark-mode-button";
 import { useTheme } from "@/contexts/theme-context";
 import Image from "next/image";
+import { CurrentPageType } from "./layout";
 
-const Header = ({ isBlog }: { isBlog?: boolean }) => {
+interface HeaderProps {
+	currentPage?: CurrentPageType;
+}
+
+const Header = ({ currentPage = "Home" }: HeaderProps) => {
 	const { theme } = useTheme();
 
 	return (
@@ -48,14 +53,17 @@ const Header = ({ isBlog }: { isBlog?: boolean }) => {
 									: "bg-white text-gray-900 border border-slate-200"
 							} shadow-lg rounded-xl`}
 						>
-							<HeaderLinks isMobile={true} isHome={!isBlog} />
+							<HeaderLinks
+								isMobile={true}
+								currentPage={currentPage}
+							/>
 						</Popover.Panel>
 					</>
 				)}
 			</Popover>
 
 			<header className="mt-6 hidden tablet:flex flex-row items-center justify-end gap-2 py-2">
-				<HeaderLinks isHome={!isBlog} />
+				<HeaderLinks currentPage={currentPage} />
 				<DarkModeButton />
 			</header>
 		</>
