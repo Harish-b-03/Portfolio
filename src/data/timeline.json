@@ -1,0 +1,172 @@
+[
+  {
+    "id": "award-team-synergy",
+    "period": "2026",
+    "category": "Award",
+    "badge": "Team Recognition",
+    "title": "Team Synergy Award",
+    "organization": "Arrise Solutions (Pragmatic Play)",
+    "location": "Hyderabad, India",
+    "summary": "Awarded for team collaboration and shipping multiple production bug fixes cleanly in a single release.",
+    "highlights": [],
+    "tags": ["Team Collaboration", "Production Stability"]
+  },
+  {
+    "id": "award-spotlight",
+    "period": "October 2025",
+    "category": "Award",
+    "badge": "Individual Excellence",
+    "title": "Spotlight Award",
+    "organization": "Arrise Solutions (Pragmatic Play)",
+    "location": "Hyderabad, India",
+    "summary": "Recognized for high-impact backend contributions and production bug fixes.",
+    "highlights": [],
+    "tags": ["Java Concurrency", "Performance Tuning", "Database Integrity"]
+  },
+  {
+    "id": "sde1-arrise",
+    "period": "Jul 2025 — Present",
+    "category": "Career",
+    "badge": "Promotion",
+    "title": "Software Development Engineer – 1",
+    "organization": "Arrise Solutions (Pragmatic Play)",
+    "location": "Hyderabad, India",
+    "summary": "Leading core Command Central backend initiatives—owning HLD/LLD, project management, and delivery for a 4-engineer sub-team.",
+    "highlights": [
+      "Engineered an extensible, multi-stage Maker-Checker approval workflow framework using generic interface hooks (LLD), dynamic stage configurations, sequential RBAC gates, and JSON state snapshots across 120+ features.",
+      "Designed a multi-node backend scaling architecture using Apache Kafka for cache synchronization, Redis for centralized state, and ShedLock for distributed task orchestration.",
+      "Built queue-backed async Bulk Operations pipelines, fan-out notification systems, and workflow automations.",
+      "Accelerated daily data reconciliation runtime by 93% (6.5 hours to 25 minutes) with a multithreaded Java batch validator processing 8M+ records.",
+      "Led horizontal scaling, database performance monitoring, and event-driven microservice initiatives."
+    ],
+    "tags": ["Java", "Spring Boot", "Apache Kafka", "Redis", "Distributed Systems"]
+  },
+  {
+    "id": "award-pat-on-back",
+    "period": "2024 — 2025",
+    "category": "Award",
+    "badge": "Individual Excellence",
+    "title": "Pat on the Back Award",
+    "organization": "Arrise Solutions (Pragmatic Play)",
+    "location": "Hyderabad, India",
+    "summary": "Awarded for frontend performance engineering and real-time UI responsiveness in high-concurrency gaming app.",
+    "highlights": [
+      "Refactored high-overhead React hooks and added Redux Toolkit middleware for multiplayer Blackjack, cutting main-thread CPU usage by 34%."
+    ],
+    "tags": ["React", "Redux Toolkit", "TypeScript", "Frontend Performance"]
+  },
+  {
+    "id": "asd-arrise",
+    "period": "Jul 2024 — Jun 2025",
+    "category": "Career",
+    "badge": "Full-Time Role",
+    "title": "Associate Software Developer",
+    "organization": "Arrise Solutions (Pragmatic Play)",
+    "location": "Hyderabad, India",
+    "summary": "Worked on real-time multiplayer gaming interfaces before transitioning into distributed backend microservices in April 2025.",
+    "highlights": [
+      "Designed an asynchronous article management microservice using Kafka and Redis for high-throughput event publishing and fan-out, and contributed to Blackjack CashOut backend logic.",
+      "Profiled and refactored high-overhead React hooks, centralizing CPU-heavy execution to cut main-thread CPU consumption by 34% in frontend applications.",
+      "Proposed and implemented Redux Toolkit Middleware state processors for multiplayer Blackjack game, deriving live player states directly from WebSocket streams.",
+      "Contributed to the Blackjack 3.0 initiative, migrating core application architecture from Angular to React.",
+      "Developed 3D-perspective betspots using Vanilla CSS and built state machine logic to enforce complex betting rules."
+    ],
+    "tags": ["TypeScript", "React", "Java", "Spring Boot", "Kafka"]
+  },
+  {
+    "id": "vit-grad",
+    "period": "Sep 2020 — Aug 2024",
+    "category": "Education",
+    "badge": "B.Tech • 8.62 GPA",
+    "title": "Bachelor of Technology in Computer Science",
+    "organization": "Vellore Institute of Technology (VIT)",
+    "location": "Chennai, India",
+    "summary": "Graduated with an 8.62 GPA while shipping full-stack apps, contributing to open source, and completing two software internships.",
+    "highlights": [
+      "Earned AWS Certified Solutions Architect – Associate certification (2023).",
+      "Contributed bug fixes and enhancements to the open-source AsyncAPI project (2022–2023)."
+    ],
+    "tags": ["Computer Science", "AWS Certified", "Open Source", "AsyncAPI"]
+  },
+  {
+    "id": "intern-arrise",
+    "period": "Jan 2024 — Jun 2024",
+    "category": "Career",
+    "badge": "Internship",
+    "title": "Software Developer Intern",
+    "organization": "Arrise Solutions (Pragmatic Play)",
+    "location": "Hyderabad, India",
+    "summary": "Completed a 6-month pre-placement internship building real-time gaming UI components and client workflows.",
+    "highlights": [
+      "Built pixel-perfect frontend components for real-time gaming interfaces.",
+      "Built a real-time chat system using React, Redux, Express.js, and Socket.io."
+    ],
+    "tags": ["React", "Redux", "Socket.io", "JavaScript"]
+  },
+  {
+    "id": "intern-coffee",
+    "period": "Nov 2022 — Jul 2023",
+    "category": "Career",
+    "badge": "Internship",
+    "title": "Software Development Intern",
+    "organization": "Coffee Inc.",
+    "location": "Chennai, India",
+    "summary": "Built full-stack web apps and interactive 3D e-commerce product configurators in an agile startup environment.",
+    "highlights": [
+      "Built interactive e-commerce product pages using React Three Fiber to render dynamic 3D apparel models for real-time customization.",
+      "Developed responsive frontend components and integrated new UI workflows for core e-commerce platforms."
+    ],
+    "tags": ["Next.js", "React Three Fiber", "PostgreSQL", "REST APIs"]
+  },
+  {
+    "id": "projects-early",
+    "period": "2022 — 2024",
+    "category": "Projects",
+    "badge": "Full-Stack Apps",
+    "title": "Store.Ecommerce, Bingo & RecipeGPT",
+    "organization": "Personal Projects",
+    "summary": "Built applications exploring frontend, backend, real-time WebSockets, and LLM integrations.",
+    "highlights": [
+      "Store.Ecommerce (Spring Boot, Next.js, PostgreSQL), Multiplayer Bingo (React, Express, Socket.io), and RecipeGPT (React, OpenAI API)."
+    ],
+    "tags": ["Spring Boot", "React", "Next.js", "Socket.io", "PostgreSQL", "OpenAI API"]
+  },
+  {
+    "id": "iitm-diploma",
+    "period": "Sep 2020 — May 2022",
+    "category": "Education",
+    "badge": "Diploma • 8.5 GPA",
+    "title": "Diploma in Data Science",
+    "organization": "Indian Institute of Technology, Madras",
+    "location": "Online / Remote",
+    "summary": "Completed IIT Madras's online Data Science program alongside regular undergraduate engineering with an 8.5 GPA.",
+    "highlights": [
+      "Covered statistical inference, machine learning foundations, algorithmic thinking, and relational data modeling."
+    ],
+    "tags": ["Data Science", "Python", "Data Analytics", "Machine Learning"]
+  },
+  {
+    "id": "vit-join-2020",
+    "period": "Sep 2020",
+    "category": "Education",
+    "badge": "Kickoff",
+    "title": "Joined VIT B.Tech CSE",
+    "organization": "Vellore Institute of Technology (VIT)",
+    "location": "Chennai, India",
+    "summary": "Started B.Tech in Computer Science & Engineering (Core).",
+    "highlights": [],
+    "tags": ["B.Tech CSE", "VIT Chennai"]
+  },
+  {
+    "id": "schooling",
+    "period": "Up to 2020",
+    "category": "Education",
+    "badge": "Foundation",
+    "title": "Higher Secondary & Schooling",
+    "organization": "Chennai, Tamil Nadu",
+    "location": "Chennai, India",
+    "summary": "Completed higher secondary education with a focus on Mathematics and Computer Science.",
+    "highlights": [],
+    "tags": ["Computer Science", "Science Stream"]
+  }
+]
